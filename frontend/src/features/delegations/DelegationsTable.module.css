@@ -1,0 +1,17 @@
+.place {
+  font-weight: var(--font-weight-medium);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.notes {
+  max-width: 20rem;
+  color: var(--color-text-muted);
+}
+
+.diet {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

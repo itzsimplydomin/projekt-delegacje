@@ -1,0 +1,108 @@
+/* Telefon: jedna kolumna; tablet: kafelki układają się w siatkę (auto-fill), wszystkie w rzędzie równej wysokości */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  /* układ wnętrza zależy od szerokości kafelka, nie ekranu */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--border-width-thin) solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+/* Unoszenie tylko tam, gdzie jest kursor (na dotyku :hover „przykleja się”) */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(calc(-1 * var(--space-1)));
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-highlight), var(--glass-shadow-lifted);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.place {
+  min-width: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--tracking-snug);
+  overflow-wrap: anywhere;
+}
+
+.employee,
+.notes {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Długie uwagi nie rozciągają kafelka */
+.notes {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dates dt {
+  color: var(--color-text-muted);
+}
+
+.dates dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.diet {
+  /* pod datami, na całą szerokość — zawsze pod „Zakończenie” */
+  grid-column: 1 / -1;
+}
+
+.dates .diet dd {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Akcje zawsze przy dolnej krawędzi, niezależnie od ilości treści */
+.footer {
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+  border-top: var(--border-width-thin) solid var(--glass-divider);
+}
+
+/* Wystarczająco szeroki kafelek: daty obok siebie */
+@container (min-width: 22rem) {
+  .dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

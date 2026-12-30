@@ -1,0 +1,155 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  min-width: var(--control-min-target);
+  padding: 0 var(--space-5);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.sm {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+/* Sprężyste „wciśnięcie” jak w iOS; unosimy tylko na urządzeniach z kursorem */
+.button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    transform: translateY(calc(-1 * var(--border-width-thin)));
+  }
+
+  .button:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+}
+
+/* Główny: „szklana kropla” — gradient z połyskiem u góry */
+.primary {
+  --button-bg: linear-gradient(180deg, var(--color-primary-glow), var(--color-primary));
+  background: var(--button-bg);
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--color-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--color-primary-glow), var(--color-primary-hover));
+}
+
+.primary:active:not(:disabled) {
+  background: var(--color-primary-active);
+}
+
+.secondary {
+  background: var(--glass-control-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  -webkit-backdrop-filter: var(--glass-filter-soft);
+  backdrop-filter: var(--glass-filter-soft);
+  color: var(--color-text);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+}
+
+.secondary:active:not(:disabled) {
+  background: var(--glass-tint-active);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--glass-tint-hover);
+}
+
+.ghost:active:not(:disabled) {
+  background: var(--glass-tint-active);
+}
+
+.danger {
+  background: var(--color-danger);
+  box-shadow: var(--glass-highlight);
+  color: var(--color-on-danger);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+/* Stan disabled: obniżony kontrast jest dozwolony (WCAG 1.4.3), ale znaczenie niesie też kursor i atrybut */
+.button:disabled {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border);
+  box-shadow: none;
+  color: var(--color-text-disabled);
+}
+
+/* Podczas ładowania zachowujemy wygląd akcji, żeby przycisk nie "mrugał" */
+.button[aria-busy='true']:disabled {
+  background: var(--button-bg, var(--color-primary));
+  border-color: transparent;
+  box-shadow: var(--glass-primary-shadow);
+  color: var(--color-on-primary);
+  cursor: progress;
+}
+
+.secondary[aria-busy='true']:disabled {
+  background: var(--glass-control-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  color: var(--color-text);
+}
+
+.ghost[aria-busy='true']:disabled {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-text);
+}
+
+.danger[aria-busy='true']:disabled {
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+}

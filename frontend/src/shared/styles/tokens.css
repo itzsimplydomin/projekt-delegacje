@@ -1,0 +1,384 @@
+/*
+ * DESIGN TOKENS — jedyne miejsce, w którym wolno definiować surowe wartości
+ * (kolory hex, px/rem, czasy animacji). Komponenty używają wyłącznie tokenów.
+ *
+ * Styl: „liquid glass” — półprzezroczyste, rozmyte powierzchnie (--glass-*) nad ruchomym,
+ * granatowo-błękitnym tłem (--ambient-*). Powierzchnie --color-surface* pozostają NIEPRZEZROCZYSTE
+ * (na nich liczony jest kontrast WCAG w tokens.contrast.test.ts); szkło to osobna warstwa.
+ *
+ * Warstwy:  1. Primitives  (--palette-*)   surowa paleta, nie używać w komponentach
+ *           2. Semantic    (--color-*)     znaczenie; różne dla motywu jasnego/ciemnego
+ *           3. Skale       (--space-*, --font-*, --radius-*, ...)  niezależne od motywu
+ *
+ * Breakpointy (media query nie przyjmuje var(), więc to są wartości kanoniczne;
+ * test `styleGuard.test.ts` pilnuje, żeby w CSS nie pojawiły się inne):
+ *   sm 40rem · md 48rem · lg 64rem · xl 80rem · 2xl 100rem
+ */
+
+:root {
+  /* ───────── 1. Primitives ───────── */
+  --palette-white: #ffffff;
+
+  /* Granat / błękit marki */
+  --palette-navy-darkest: #0a1a3a;
+  --palette-navy-darker: #142857;
+  --palette-navy-lift: #1b3570;
+  --palette-navy-lift-2: #223f82;
+  --palette-navy-lift-3: #2b4c96;
+  --palette-navy-deep: #07122b;
+  --palette-navy: #002e7a;
+  --palette-navy-glow: #1a4a9c;
+  --palette-ocean-blue: #6a9bd8;
+  --palette-ocean-blue-light: #86aee2;
+  --palette-ocean-blue-lighter: #a3c3ec;
+  /* ocean-blue to akcent na wypełnienia, ikony i tekst na ciemnym tle (2.9:1 na bieli).
+     Na jasnych powierzchniach: ocean-ink (obramowania, fokus; 4.8:1 na bieli)
+     i ocean-deep (tekst linków; 5.3:1 także na powierzchniach sunken/hover). */
+  --palette-ocean-ink: #5074a2;
+  --palette-ocean-deep: #3f6392;
+  --palette-ocean-pale: #9dbfe9;
+  --palette-ocean-border: #8aa9d4;
+  --palette-pale-blue: #c8d8eb;
+  --palette-light-bg: #f5f9ff;
+  --palette-mist: #e6eef9;
+  --palette-mist-active: #d6e3f5;
+
+  /* Tekst */
+  --palette-ink: #2d3748;
+  --palette-ink-muted: #575f6d;
+  --palette-ink-subtle: #686f7b;
+
+  --palette-green-50: #f0fdf4;
+  --palette-green-100: #dcfce7;
+  --palette-green-300: #86efac;
+  --palette-green-700: #15803d;
+  --palette-green-800: #166534;
+  --palette-green-950: #052e16;
+
+  --palette-amber-50: #fffbeb;
+  --palette-amber-100: #fef3c7;
+  --palette-amber-300: #fcd34d;
+  --palette-amber-700: #b45309;
+  --palette-amber-800: #92400e;
+  --palette-amber-950: #451a03;
+
+  --palette-red-50: #fef2f2;
+  --palette-red-100: #fee2e2;
+  --palette-red-200: #fecaca;
+  --palette-red-300: #fca5a5;
+  --palette-red-700: #b91c1c;
+  --palette-red-800: #991b1b;
+  --palette-red-950: #450a0a;
+
+  /* ───────── 2. Semantic — motyw jasny (domyślny) ───────── */
+  color-scheme: light;
+
+  --color-bg: var(--palette-light-bg);
+  --color-surface: var(--palette-white);
+  --color-surface-raised: var(--palette-white);
+  --color-surface-sunken: var(--palette-mist);
+  --color-surface-hover: var(--palette-mist);
+  --color-surface-active: var(--palette-mist-active);
+  --color-overlay: rgb(10 26 58 / 38%);
+
+  --color-text: var(--palette-ink);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-text-disabled: var(--palette-ink-subtle);
+  --color-text-inverse: var(--palette-white);
+
+  /* border = dekoracyjny podział; border-control = granica kontrolki (wymaga 3:1, WCAG 1.4.11) */
+  --color-border: var(--palette-pale-blue);
+  --color-border-control: var(--palette-ocean-ink);
+
+  --color-primary: var(--palette-navy);
+  --color-primary-glow: var(--palette-navy-glow);
+  --color-primary-hover: var(--palette-navy-darker);
+  --color-primary-active: var(--palette-navy-darkest);
+  --color-on-primary: var(--palette-white);
+  --color-primary-subtle: var(--palette-mist);
+  --color-primary-subtle-hover: var(--palette-pale-blue);
+  --color-link: var(--palette-ocean-deep);
+  /* akcent tekstowy na szkle (aktywna nawigacja): mocniejszy niż link, ale z gwarantowanym kontrastem */
+  --color-accent-text: var(--palette-navy);
+
+  --color-focus-ring: var(--palette-ocean-ink);
+
+  --color-danger: var(--palette-red-700);
+  --color-danger-hover: var(--palette-red-800);
+  --color-on-danger: var(--palette-white);
+
+  /* Komunikaty i statusy: bg + fg (tekst) + border. Zawsze razem z ikoną/etykietą. */
+  --color-info-bg: var(--palette-mist);
+  --color-info-fg: var(--palette-navy);
+  --color-info-border: var(--palette-pale-blue);
+
+  --color-success-bg: var(--palette-green-50);
+  --color-success-fg: var(--palette-green-800);
+  --color-success-border: var(--palette-green-300);
+
+  --color-warning-bg: var(--palette-amber-50);
+  --color-warning-fg: var(--palette-amber-800);
+  --color-warning-border: var(--palette-amber-300);
+
+  --color-error-bg: var(--palette-red-50);
+  --color-error-fg: var(--palette-red-800);
+  --color-error-border: var(--palette-red-300);
+
+  --color-neutral-bg: var(--palette-mist);
+  --color-neutral-fg: var(--palette-ink);
+  --color-neutral-border: var(--palette-pale-blue);
+
+  /* Statusy biznesowe delegacji (wyprowadzane z dat — backend nie ma pola statusu) */
+  --color-status-planned-bg: var(--color-info-bg);
+  --color-status-planned-fg: var(--color-info-fg);
+  --color-status-planned-border: var(--color-info-border);
+  --color-status-ongoing-bg: var(--color-success-bg);
+  --color-status-ongoing-fg: var(--color-success-fg);
+  --color-status-ongoing-border: var(--color-success-border);
+  --color-status-finished-bg: var(--color-neutral-bg);
+  --color-status-finished-fg: var(--color-neutral-fg);
+  --color-status-finished-border: var(--color-neutral-border);
+
+  /* ── Liquid glass ──
+   * Szkło leży NA tle (--ambient-*) i musi zachować kontrast tekstu: krycie ≥ 65%.
+   * Wartości półprzezroczyste mieszkają tylko tutaj (styleGuard zabrania rgb() w komponentach). */
+  --glass-bg: rgb(255 255 255 / 70%);
+  --glass-bg-strong: rgb(255 255 255 / 84%);
+  --glass-bg-hover: rgb(255 255 255 / 86%);
+  --glass-control-bg: rgb(255 255 255 / 72%);
+  --glass-border: rgb(255 255 255 / 85%);
+  --glass-divider: rgb(80 116 162 / 20%);
+  --glass-tint-hover: rgb(80 116 162 / 12%);
+  --glass-tint-active: rgb(80 116 162 / 20%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -1px 0 rgb(80 116 162 / 12%);
+  --glass-shadow: 0 8px 32px rgb(10 26 58 / 10%), 0 2px 6px rgb(10 26 58 / 6%);
+  --glass-shadow-lifted: 0 16px 44px rgb(10 26 58 / 16%), 0 3px 10px rgb(10 26 58 / 8%);
+  --glass-shine: rgb(255 255 255 / 55%);
+  --glass-primary-shadow: 0 6px 18px rgb(0 46 122 / 32%), inset 0 1px 0 rgb(255 255 255 / 28%);
+  --glass-filter: blur(1.5rem) saturate(180%);
+  --glass-filter-soft: blur(0.875rem) saturate(160%);
+  --glass-filter-backdrop: blur(0.5rem);
+
+  /* Tło otoczenia (mesh) pod szkłem */
+  --ambient-base: var(--palette-light-bg);
+  --ambient-1: rgb(106 155 216 / 58%);
+  --ambient-2: rgb(130 170 225 / 45%);
+  --ambient-3: rgb(26 74 156 / 26%);
+
+  /* Cienie */
+  --shadow-sm: 0 1px 2px rgb(10 26 58 / 8%);
+  --shadow-md: 0 4px 12px rgb(10 26 58 / 10%);
+  --shadow-lg: 0 12px 32px rgb(10 26 58 / 16%);
+
+  /* ───────── 3. Skale ───────── */
+
+  /* Typografia — Plus Jakarta Sans (variable, self-host: CSP dopuszcza tylko 'self') */
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.4;
+  --line-height-normal: 1.55;
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.01em;
+
+  /* Odstępy — siatka 4px */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Obramowania, promienie (zaokrąglenia w stylu iOS 26) */
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.875rem;
+  --radius-full: 9999px;
+
+  /* Ikony Lucide */
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --icon-size-lg: 1.5rem;
+  --icon-size-xl: 2rem;
+  --icon-stroke-width: 1.75;
+
+  /* Elementy interaktywne: 44px (Apple HIG) — na ekranach dotykowych także małe kontrolki */
+  --control-height: 2.75rem;
+  --control-height-sm: 2.25rem;
+  --control-min-target: 2.75rem;
+
+  /* Z-index */
+  --z-behind: -1;
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-nav: 200;
+  --z-dropdown: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* Animacje */
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-ambient: 38s;
+  --stagger-step: 45ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --enter-distance: 0.875rem;
+  --enter-blur: 0.5rem;
+
+  /* Safe-area (notch, gesture bar) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Layout */
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4.5rem;
+  --topbar-height: 3.5rem;
+  --bottom-nav-height: 4rem;
+  --bottom-nav-gap: var(--space-3);
+  --content-max-width: 80rem;
+  --content-padding: var(--space-4);
+  --measure: 65ch;
+}
+
+/* ───────── Motyw ciemny ─────────
+ * Nie jest odwróceniem jasnego: powierzchnie jaśnieją wraz z elevation,
+ * kolory akcentu są jaśniejsze i mniej nasycone (kontrast liczony osobno).
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--palette-navy-darkest);
+  --color-surface: var(--palette-navy-darker);
+  --color-surface-raised: var(--palette-navy-lift);
+  --color-surface-sunken: var(--palette-navy-deep);
+  --color-surface-hover: var(--palette-navy-lift-2);
+  --color-surface-active: var(--palette-navy-lift-3);
+  --color-overlay: rgb(3 8 22 / 62%);
+
+  --color-text: var(--palette-light-bg);
+  --color-text-muted: var(--palette-pale-blue);
+  --color-text-disabled: var(--palette-ocean-border);
+  --color-text-inverse: var(--palette-navy-darkest);
+
+  --color-border: var(--palette-navy-lift-2);
+  --color-border-control: var(--palette-ocean-border);
+
+  --color-primary: var(--palette-ocean-blue);
+  --color-primary-glow: var(--palette-ocean-blue-light);
+  --color-primary-hover: var(--palette-ocean-blue-light);
+  --color-primary-active: var(--palette-ocean-blue-lighter);
+  --color-on-primary: var(--palette-navy-darkest);
+  --color-primary-subtle: var(--palette-navy-lift);
+  --color-primary-subtle-hover: var(--palette-navy-lift-2);
+  --color-link: var(--palette-ocean-pale);
+  --color-accent-text: var(--palette-ocean-pale);
+
+  --color-focus-ring: var(--palette-ocean-blue-lighter);
+
+  --color-danger: var(--palette-red-300);
+  --color-danger-hover: var(--palette-red-200);
+  --color-on-danger: var(--palette-navy-darkest);
+
+  --color-info-bg: var(--palette-navy-lift);
+  --color-info-fg: var(--palette-pale-blue);
+  --color-info-border: var(--palette-navy-lift-3);
+
+  --color-success-bg: var(--palette-green-950);
+  --color-success-fg: var(--palette-green-300);
+  --color-success-border: var(--palette-green-800);
+
+  --color-warning-bg: var(--palette-amber-950);
+  --color-warning-fg: var(--palette-amber-300);
+  --color-warning-border: var(--palette-amber-800);
+
+  --color-error-bg: var(--palette-red-950);
+  --color-error-fg: var(--palette-red-300);
+  --color-error-border: var(--palette-red-800);
+
+  --color-neutral-bg: var(--palette-navy-lift);
+  --color-neutral-fg: var(--palette-pale-blue);
+  --color-neutral-border: var(--palette-navy-lift-3);
+
+  --glass-bg: rgb(20 40 87 / 62%);
+  --glass-bg-strong: rgb(14 32 74 / 80%);
+  --glass-bg-hover: rgb(34 63 130 / 72%);
+  --glass-control-bg: rgb(10 26 58 / 55%);
+  --glass-border: rgb(200 216 235 / 20%);
+  --glass-divider: rgb(200 216 235 / 16%);
+  --glass-tint-hover: rgb(200 216 235 / 12%);
+  --glass-tint-active: rgb(200 216 235 / 20%);
+  --glass-highlight: inset 0 1px 0 rgb(200 216 235 / 28%), inset 0 -1px 0 rgb(0 0 0 / 22%);
+  --glass-shadow: 0 10px 36px rgb(0 0 0 / 40%), 0 2px 6px rgb(0 0 0 / 28%);
+  --glass-shadow-lifted: 0 18px 48px rgb(0 0 0 / 52%), 0 3px 10px rgb(0 0 0 / 34%);
+  --glass-shine: rgb(200 216 235 / 14%);
+  --glass-primary-shadow: 0 6px 20px rgb(106 155 216 / 28%), inset 0 1px 0 rgb(255 255 255 / 35%);
+
+  --ambient-base: var(--palette-navy-darkest);
+  --ambient-1: rgb(0 56 150 / 85%);
+  --ambient-2: rgb(106 155 216 / 30%);
+  --ambient-3: rgb(34 86 180 / 62%);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 55%);
+}
+
+/* Ekrany dotykowe: cele min. 44px (Apple HIG; WCAG 2.2 AA wymaga tylko 24px) */
+@media (pointer: coarse) {
+  :root {
+    --control-height: 2.75rem;
+    --control-height-sm: 2.75rem;
+  }
+}
+
+/* Szersze marginesy treści wraz z szerokością */
+@media (min-width: 48rem) {
+  :root {
+    --content-padding: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --content-padding: var(--space-8);
+  }
+}
+
+/* Redukcja ruchu: zachowujemy zmiany stanu, usuwamy czas trwania animacji */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --stagger-step: 0ms;
+  }
+}

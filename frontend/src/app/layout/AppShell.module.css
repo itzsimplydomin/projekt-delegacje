@@ -1,0 +1,267 @@
+/* Mobile first: pływający pasek dolny (szkło); od 64rem pływający panel boczny */
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.skipLink {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-medium);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.sidebar {
+  display: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Logo: szklany „kafelek” z gradientem marki */
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, var(--color-primary-glow), var(--color-primary));
+  color: var(--color-on-primary);
+  box-shadow: var(--glass-primary-shadow);
+}
+
+.sideFooter {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-top: var(--border-width-thin) solid var(--glass-divider);
+}
+
+.sideActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: var(--space-3);
+  line-height: var(--line-height-snug);
+}
+
+.userEmail {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRole {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.main {
+  flex: 1;
+  padding: calc(var(--space-4) + var(--safe-top)) max(var(--content-padding), var(--safe-right)) 0
+    max(var(--content-padding), var(--safe-left));
+  /* miejsce na pływającą dolną nawigację, żeby nie zasłaniała końca treści */
+  padding-block-end: calc(
+    var(--bottom-nav-height) + var(--bottom-nav-gap) + var(--safe-bottom) + var(--space-6)
+  );
+}
+
+.main:focus {
+  outline: none;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+/* Pływająca kapsuła nawigacji (jak pasek kart w iOS 26) */
+.bottomNav {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: calc(var(--safe-bottom) + var(--bottom-nav-gap));
+  z-index: var(--z-nav);
+  width: min(calc(100% - var(--space-6) - var(--safe-left) - var(--safe-right)), var(--measure));
+  margin-inline: auto;
+  padding: var(--space-1);
+  border: var(--border-width-thin) solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lifted);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  animation: nav-in var(--duration-slow) var(--ease-spring) backwards;
+}
+
+.bottomList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-1);
+}
+
+.bottomList .navLink {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-height: calc(var(--bottom-nav-height) - var(--space-3));
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-min-target);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-spring);
+}
+
+.navLink:hover {
+  background: var(--glass-tint-hover);
+  color: var(--color-text);
+}
+
+.navLink:active {
+  transform: scale(0.96);
+}
+
+/* Aktywna strona: „szklana pigułka” + kolor + pogrubienie (nie sam kolor) */
+.navLink[aria-current='page'] {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  color: var(--color-accent-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.navIcon {
+  display: inline-flex;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.navLink[aria-current='page'] .navIcon {
+  transform: scale(1.12);
+}
+
+.navIcon svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%) scale(0.9);
+  }
+}
+
+@media (min-width: 64rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: calc(var(--sidebar-width) + var(--space-4)) minmax(0, 1fr);
+  }
+
+  .column {
+    grid-column: 2;
+  }
+
+  /* Panel jest `fixed`, nie `sticky`: jego położenie nie zależy od przewijania, więc ikony nie „pływają” podczas scrolla
+     ani przy sprężystym przewijaniu. Wysokość w `svh` (stała), bo `dvh` zmienia się przy chowaniu paska przeglądarki
+     (iPad, Safari) i przesuwałby ikony przypięte do dołu panelu. */
+  .sidebar {
+    position: fixed;
+    inset-block-start: var(--space-4);
+    inset-inline-start: max(var(--space-4), var(--safe-left));
+    z-index: var(--z-nav);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    height: calc(100vh - var(--space-8));
+    height: calc(100svh - var(--space-8));
+    padding: var(--space-4) var(--space-3);
+    border: var(--border-width-thin) solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: var(--glass-bg);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    animation: sidebar-in var(--duration-slow) var(--ease-out) backwards;
+  }
+
+  .brand {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .sideList {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .sideList .navLink {
+    border-radius: var(--radius-md);
+  }
+
+  .sideList .navLink:hover:not([aria-current='page']) {
+    transform: translateX(var(--space-1));
+  }
+
+  .bottomNav {
+    display: none;
+  }
+
+  .main {
+    padding-block: var(--space-8);
+  }
+}
+
+@keyframes sidebar-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--space-6)));
+  }
+}

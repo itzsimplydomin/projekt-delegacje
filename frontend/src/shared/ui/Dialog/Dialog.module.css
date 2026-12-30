@@ -1,0 +1,144 @@
+.dialog {
+  /* natywny dialog trafia do warstwy top-layer — z-index nie jest potrzebny */
+  width: 100%;
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--border-width-thin) solid var(--glass-border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--glass-bg-strong);
+  color: var(--color-text);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lifted);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  overflow: hidden;
+}
+
+/* Tło za oknem: przyciemnione i rozmyte — strona „odpływa” w głąb */
+.dialog::backdrop {
+  background: var(--color-overlay);
+  -webkit-backdrop-filter: var(--glass-filter-backdrop);
+  backdrop-filter: var(--glass-filter-backdrop);
+}
+
+.dialog[open] {
+  animation: slide-up var(--duration-slow) var(--ease-spring);
+}
+
+.dialog[open]::backdrop {
+  animation: fade-in var(--duration-slow) var(--ease-standard);
+}
+
+.panel {
+  /* kolumna flex: treść (.body) się kurczy i przewija, a nagłówek i stopka zawsze zostają widoczne */
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  padding-bottom: var(--safe-bottom);
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+}
+
+.description {
+  flex: none;
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  overscroll-behavior: contain;
+}
+
+.body:empty {
+  display: none;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: var(--border-width-thin) solid var(--glass-divider);
+}
+
+/* Na telefonie przyciski dzielą szerokość po równo (kolejność wizualna = kolejność fokusu) */
+.footer > * {
+  flex: 1 1 auto;
+}
+
+/* Blokada przewijania tła bez JavaScript */
+:global(body:has(dialog[open])) {
+  overflow: hidden;
+}
+
+@media (min-width: 40rem) {
+  .dialog {
+    margin: auto;
+    border: var(--border-width-thin) solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    max-height: min(52rem, calc(100dvh - var(--space-8)));
+  }
+
+  .sm {
+    max-width: 26rem;
+  }
+
+  .md {
+    max-width: 34rem;
+  }
+
+  .lg {
+    max-width: 48rem;
+  }
+
+  .footer {
+    justify-content: flex-end;
+  }
+
+  .footer > * {
+    flex: none;
+  }
+
+  .dialog[open] {
+    animation-name: scale-in;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: translateY(var(--enter-distance)) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

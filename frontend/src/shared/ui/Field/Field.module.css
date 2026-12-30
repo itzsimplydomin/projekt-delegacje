@@ -1,0 +1,120 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--glass-control-bg);
+  box-shadow: var(--glass-highlight);
+  color: var(--color-text);
+  /* min. 16px: iOS Safari nie powiększa strony po fokusie na polu */
+  font-size: var(--font-size-md);
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.control:focus-visible {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  /* miękka poświata zamiast samego obrysu; obrys fokusu z global.css zostaje */
+  box-shadow: var(--glass-highlight), var(--shadow-md);
+}
+
+.control:hover:not(:disabled, :read-only) {
+  border-color: var(--color-text-muted);
+}
+
+.control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-thick);
+}
+
+.control:disabled {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-disabled);
+  border-color: var(--color-border);
+}
+
+/* read-only wygląda inaczej niż disabled: treść pozostaje czytelna i można ją zaznaczyć */
+.control:read-only:not(select, :disabled) {
+  background: var(--color-surface-sunken);
+  border-style: dashed;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: calc(var(--control-height) * 2);
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-danger);
+}
+
+.passwordWrap,
+.selectWrap {
+  position: relative;
+}
+
+.withAction {
+  padding-inline-end: calc(var(--control-min-target) + var(--space-1));
+}
+
+.inlineAction {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  min-width: var(--control-min-target);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.inlineAction:hover {
+  color: var(--color-text);
+}
+
+.select {
+  appearance: none;
+  padding-inline-end: var(--space-10);
+}
+
+.chevron {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-3);
+  margin-block: auto;
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
